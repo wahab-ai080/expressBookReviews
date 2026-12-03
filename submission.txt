@@ -1,0 +1,111 @@
+========================================
+FINAL PROJECT — BOOK REVIEW API
+cURL COMMANDS & OUTPUTS
+========================================
+
+=== A) Retrieve all books ===
+$ curl http://localhost:5000/
+{
+    "1": {
+        "author": "Chinua Achebe",
+        "title": "Things Fall Apart",
+        "reviews": {}
+    },
+    "2": {
+        "author": "Hans Christian Andersen",
+        "title": "Fairy tales",
+        "reviews": {}
+    },
+    "3": {
+        "author": "Dante Alighieri",
+        "title": "The Divine Comedy",
+        "reviews": {}
+    },
+    "4": {
+        "author": "Unknown",
+        "title": "The Epic Of Gilgamesh",
+        "reviews": {}
+    },
+    "5": {
+        "author": "Unknown",
+        "title": "The Book Of Job",
+        "reviews": {}
+    },
+    "6": {
+        "author": "Unknown",
+        "title": "One Thousand and One Nights",
+        "reviews": {}
+    },
+    "7": {
+        "author": "Unknown",
+        "title": "Njál's Saga",
+        "reviews": {}
+    },
+    "8": {
+        "author": "Jane Austen",
+        "title": "Pride and Prejudice",
+        "reviews": {}
+    },
+    "9": {
+        "author": "Honoré de Balzac",
+        "title": "Le Père Goriot",
+        "reviews": {}
+    },
+    "10": {
+        "author": "Samuel Beckett",
+        "title": "Molloy, Malone Dies, The Unnamable, the trilogy",
+        "reviews": {}
+    }
+}
+
+=== B) Search by ISBN (1) ===
+$ curl http://localhost:5000/isbn/1
+<PASTE OUTPUT HERE>
+
+=== C) Search by author ===
+$ curl http://localhost:5000/author/Chinua%20Achebe
+{
+    "author": "Chinua Achebe",
+    "title": "Things Fall Apart",
+    "reviews": {}
+}
+
+=== D) Search by title ===
+$ curl http://localhost:5000/title/Things%20Fall%20Apart
+{
+    "1": {
+        "author": "Chinua Achebe",
+        "title": "Things Fall Apart",
+        "reviews": {}
+    }
+}
+
+=== E) Reviews for book 1 ===
+$ curl http://localhost:5000/review/1
+{}
+
+=== F) Register user ===
+$ curl -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\"username\":\"user1\",\"password\":\"pass1\"}"
+{"message":"User successfully registered. Now you can login"}
+
+=== G) Login (saves cookie) ===
+$ curl -c cookies.txt -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d "{\"username\":\"user1\",\"password\":\"pass1\"}"
+User successfully logged in
+
+=== H) Add/update review (authenticated) ===
+$ curl -b cookies.txt -X PUT "http://localhost:5000/customer/auth/review/1?review=Great%20book" -H "Content-Type: application/json" -d "{}"
+{"message":"Review added/updated successfully"}
+
+=== I) Verify review stored ===
+$ curl http://localhost:5000/review/1
+{
+    "user1": "Great book"
+}
+
+=== J) Delete own review (authenticated) ===
+$ curl -b cookies.txt -X DELETE http://localhost:5000/customer/auth/review/1
+{"message":"Review deleted successfully"}
+
+=== K) Auth gate check (no cookie → 403) ===
+$ curl -X PUT "http://localhost:5000/customer/auth/review/1?review=Anon" -H "Content-Type: application/json" -d "{}"
+<PASTE OUTPUT HERE>
